@@ -1,6 +1,6 @@
 # K8s Telemetry MCP Server
 
-**Enterprise Kubernetes Observability for AI Assistants** — Give your AI assistant (Amazon Q, Claude, Amazon Bedrock) read-only access to your cluster's observability stack: Loki, Prometheus, and Tempo.
+**Enterprise Kubernetes Observability for AI Assistants** — Give your AI assistant (Amazon Q, Claude, Amazon Bedrock) read-only access to your cluster's full observability stack: Loki, Prometheus, Tempo, CloudTrail, AWS Config, ECR, RDS, ElastiCache, and the Kubernetes API. 22 tools across 6 categories.
 
 ## Wiki Pages
 

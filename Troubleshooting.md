@@ -89,7 +89,57 @@ Your application needs to emit Prometheus metrics. Options:
    ```
 3. Confirm the user running the AI assistant has `kubectl exec` permission on the deployment.
 
-## Tier Limit Exceeded Error
+## Kubernetes API Tools Not Working
+
+`get_k8s_events`, `get_scaling_history`, `get_node_pressure`, and `get_recent_deployments` require the Helm chart RBAC to be enabled.
+
+```bash
+# Verify the ClusterRole exists
+kubectl get clusterrole k8s-telemetry-mcp
+
+# If missing, upgrade with RBAC enabled
+helm upgrade k8s-telemetry-mcp k8s-telemetry-mcp/k8s-telemetry-mcp \
+  --namespace monitoring \
+  --set rbac.enabled=true
+```
+
+If you see `"Ensure the service account has 'get,list' on 'events'"` in the tool response, the ClusterRole is missing or the ClusterRoleBinding is not pointing at the correct service account.
+
+## kube-state-metrics Not Installed
+
+`get_scaling_history` returns a `note` field warning when no HPAs are found. For historical HPA metrics in Prometheus, install kube-state-metrics:
+
+```bash
+helm install kube-state-metrics prometheus-community/kube-state-metrics \
+  --namespace monitoring
+```
+
+## RDS Performance Insights Not Enabled
+
+`get_database_insights` falls back to basic CloudWatch metrics when Performance Insights is disabled, and includes a `warning` field explaining this. To enable richer slow query data:
+
+1. Go to RDS Console → your instance → Modify
+2. Enable Performance Insights
+3. Re-run `get_database_insights` — it will automatically use the richer data source
+
+## ECR Inspector v2 Not Enabled
+
+`get_image_vulnerabilities` falls back to ECR basic scan results when Inspector v2 is not active, and includes a `warning` field. To enable Inspector v2:
+
+```bash
+aws inspector2 enable --resource-types ECR
+```
+
+## get_alertmanager_history Returns Error
+
+Set `MCP_ALERTMANAGER_URL` in your Helm values:
+
+```yaml
+config:
+  alertmanagerUrl: "http://alertmanager.monitoring:9093"
+```
+
+
 
 If you see `Tier limit exceeded`, your subscription tier restricts access. Standard allows 1 namespace and 8 core tools. Either:
 - Upgrade to Professional or Enterprise at https://aws.amazon.com/marketplace
