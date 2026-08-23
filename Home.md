@@ -10,6 +10,7 @@
 - [[Security]] — PII redaction, RBAC, NetworkPolicy
 - [[Troubleshooting]] — Common issues and fixes
 - [[AWS Marketplace]] — Pricing, seller info, and listing details
+- [[Support]] — Response time SLA and how to get help
 
 ## Quick Start
 
@@ -42,3 +43,4 @@ You ──► AI Assistant (Amazon Q / Claude / Bedrock)
 
 - **Issues**: https://github.com/kubeopsai/k8s-telemetry-mcp/issues
 - **Email**: kubeopsai@gmail.com
+- **SLA**: [[Support]] — Standard 5 days / Professional 2 days / Enterprise 1 business day

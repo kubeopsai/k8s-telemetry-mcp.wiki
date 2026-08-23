@@ -14,17 +14,22 @@ kubectl logs -n monitoring -l app.kubernetes.io/name=k8s-telemetry-mcp
 | Log message | Fix |
 |-------------|-----|
 | `MCP_AWS_MARKETPLACE_PRODUCT_CODE is not set` | Set `config.marketplaceProductCode` in Helm values |
-| `License check failed` | Verify product code is correct and EKS node role has `aws-marketplace:RegisterUsage` permission |
+| `License check failed` | Verify product code is correct and EKS node role has both `aws-marketplace:RegisterUsage` and `marketplace-entitlement:GetEntitlements` permissions |
 | `ImagePullBackOff` | Re-create the ECR pull secret — the token may have expired |
 
-**IAM permission required on EKS node role:**
+**IAM permissions required on EKS node role:**
 ```json
 {
   "Effect": "Allow",
-  "Action": "aws-marketplace:RegisterUsage",
+  "Action": [
+    "aws-marketplace:RegisterUsage",
+    "marketplace-entitlement:GetEntitlements"
+  ],
   "Resource": "*"
 }
 ```
+
+`RegisterUsage` is called every hour for billing. `GetEntitlements` is called once at startup to verify your active subscription tier. Both must be present or the pod will fail to start.
 
 ## Cannot Connect to Loki / Prometheus / Tempo
 
@@ -86,6 +91,6 @@ Your application needs to emit Prometheus metrics. Options:
 
 ## Tier Limit Exceeded Error
 
-If you see `Tier limit exceeded`, your subscription tier only allows a limited number of namespaces (Standard = 3). Either:
-- Upgrade to Professional or Enterprise
-- Set `MCP_MARKETPLACE_TIER=professional` if you have a Professional subscription but the wrong tier is configured
+If you see `Tier limit exceeded`, your subscription tier restricts access. Standard allows 1 namespace and 8 core tools. Either:
+- Upgrade to Professional or Enterprise at https://aws.amazon.com/marketplace
+- If you have already upgraded, verify your EKS node role has `marketplace-entitlement:GetEntitlements` permission so the server can read your current entitlement. Without it, the server falls back to the `MCP_MARKETPLACE_TIER` env var.
