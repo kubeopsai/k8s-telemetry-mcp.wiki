@@ -1,58 +1,81 @@
-# Support & SLA
+# Support
+
+K8s Telemetry MCP Server is free and open source under the Apache License 2.0. Support is
+community best-effort — there is no paid support tier for this project and no SLA.
 
 ## How to Get Help
 
 | Channel | Use for |
 |---------|---------|
-| **GitHub Issues** — [github.com/kubeopsai/k8s-telemetry-mcp/issues](https://github.com/kubeopsai/k8s-telemetry-mcp/issues) | Bug reports, feature requests, public questions |
-| **Email** — kubeopsai@gmail.com | Billing questions, private issues, Enterprise support |
+| [GitHub Issues](https://github.com/kubeopsai/k8s-telemetry-mcp/issues) | Bugs, feature requests, questions |
+| [GitHub Discussions](https://github.com/kubeopsai/k8s-telemetry-mcp/discussions) | Setup help, usage patterns |
+| kubeopsai@gmail.com | Security reports (please do not file these publicly) |
 
----
+Start with [[Troubleshooting]] — it covers the issues that come up most often.
 
-## Response Time SLA
+## What to Expect
 
-| Tier | First Response | Target Resolution |
-|------|---------------|-------------------|
-| **Standard** ($29/mo) | 5 business days | Best effort |
-| **Professional** ($99/mo) | 2 business days | 5 business days |
-| **Enterprise** ($299/mo) | 1 business day | 3 business days |
+This is maintained by a very small team. Realistically:
 
-Business hours are **Monday–Friday, 09:00–18:00 CET** (UTC+1 / UTC+2 during summer).
+- Issues are usually acknowledged within a few business days
+- Security reports are prioritised over everything else
+- Clear reproductions get fixed far faster than vague ones
+- Feature requests are read and considered, but not promised
 
-Response times apply to issues reported via email at kubeopsai@gmail.com. GitHub Issues are monitored on the same schedule but are not covered by the SLA.
+Business hours are Monday–Friday, roughly 09:00–18:00 CET.
 
-> **Note:** This is an independently operated product. SLA response times reflect a single-engineer team. Complex issues may take longer to resolve — you will always receive an acknowledgement within the stated first-response window and regular updates until the issue is closed.
-
----
-
-## What Is Covered
-
-- Installation and configuration assistance
-- Bugs in the MCP server, tools, or Helm chart
-- Unexpected tool errors or incorrect data returned
-- AWS Marketplace billing and subscription questions
-
-## What Is Not Covered
-
-- Your Kubernetes cluster configuration or infrastructure
-- Loki, Prometheus, Tempo, Datadog, or CloudWatch setup and administration
-- Issues caused by unsupported Kubernetes versions (< 1.24)
-- Custom modifications to the Helm chart or server code
-
----
+Earlier versions of this page listed paid support tiers with response-time SLAs. Those
+applied to a commercial version of this server that no longer exists. There is no paid
+support offering for this project.
 
 ## Reporting a Bug
 
-When emailing or opening a GitHub issue, please include:
+Please include:
 
-1. Server version (`kubectl logs -n monitoring -l app.kubernetes.io/name=k8s-telemetry-mcp | head -5`)
-2. Which tool failed and what prompt triggered it
-3. The error message returned
-4. Your backend (Loki/Prometheus/Tempo, Datadog, or CloudWatch)
-5. Your subscription tier
+1. **Version** — from the startup log:
+   ```bash
+   kubectl logs -n monitoring -l app.kubernetes.io/name=k8s-telemetry-mcp | head -5
+   ```
+2. **Which tool failed**, and the prompt or arguments that triggered it
+3. **The full error** returned by the tool
+4. **Your backend** — Loki/Prometheus/Tempo, Datadog, or CloudWatch
+5. **Your assistant** — Amazon Q, Claude Desktop, Kiro, Cursor, other
+6. **Kubernetes version** and how the cluster was provisioned (EKS, GKE, kind, …)
 
----
+For a tool returning wrong or empty data, the raw JSON it returned is the single most
+useful thing you can attach.
 
-## Feature Requests
+## What Is In Scope
 
-Feature requests are welcome via GitHub Issues. Enterprise customers can email feature requests directly and they will be prioritised in the roadmap.
+- Bugs in the server, its tools, or the Helm chart
+- Incorrect, empty, or misleading tool output
+- Installation and configuration problems with the chart
+- Documentation that is wrong or missing
+
+## What Is Out of Scope
+
+- Setting up or operating Loki, Prometheus, Tempo, Datadog, or CloudWatch
+- Your cluster's configuration, networking, or IAM
+- Kubernetes versions below 1.24
+- Forks or local modifications
+- Your AI assistant's own behaviour, model quality, or billing
+
+## Contributing
+
+Pull requests are welcome. Before opening one:
+
+```bash
+pip install -e ".[dev]"
+ruff check k8s_telemetry_mcp/ tests/
+pytest
+```
+
+CI runs the same checks on Python 3.11 and 3.12, plus `helm lint` and a Docker build.
+New tools and behavioural changes need tests — several past bugs shipped precisely
+because a module had no coverage.
+
+## Commercial Product
+
+If you need this investigation to run automatically on alerts rather than on demand,
+[Promtops Agent](https://kubeopsai.net) is the commercial product and comes with paid
+support. It is a separate offering; nothing in this wiki depends on it.
