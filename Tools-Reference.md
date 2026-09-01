@@ -349,5 +349,5 @@ RDS Performance Insights or ElastiCache metrics. Falls back to CloudWatch metric
 
 These tools answer questions one at a time. Assembling their output into an ordered,
 evidence-cited chain of events — "this change, by this principal, at this time, caused
-this symptom" — is what [Promtops](https://kubeopsai.net) does with them, and that part
+this symptom" — is what [KubeOpsAI](https://kubeopsai.net) does with them, and that part
 is commercial. The tools themselves are free, and nothing here depends on it.

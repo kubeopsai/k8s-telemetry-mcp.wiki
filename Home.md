@@ -60,5 +60,5 @@ is already using.
 
 These tools answer questions when someone types them. If you want the same
 investigation to run automatically when Alertmanager fires at 3 AM and land in Slack as
-a root-cause analysis, that is [Promtops Agent](https://kubeopsai.net) — a separate,
+a root-cause analysis, that is [KubeOpsAI Agent](https://kubeopsai.net) — a separate,
 commercial product. Everything documented in this wiki is free.

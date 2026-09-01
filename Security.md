@@ -146,6 +146,6 @@ must not reach a third-party model, run a local or self-hosted model in your ass
 
 ## Reporting a vulnerability
 
-Email **kubeopsai@gmail.com** rather than opening a public issue. Include reproduction
+Email **support@kubeopsai.net** rather than opening a public issue. Include reproduction
 steps and the affected version. You will get an acknowledgement within five business
 days — see [[Support]] for what that commitment realistically means.

@@ -9,7 +9,7 @@ community best-effort — there is no paid support tier for this project and no 
 |---------|---------|
 | [GitHub Issues](https://github.com/kubeopsai/k8s-telemetry-mcp/issues) | Bugs, feature requests, questions |
 | [GitHub Discussions](https://github.com/kubeopsai/k8s-telemetry-mcp/discussions) | Setup help, usage patterns |
-| kubeopsai@gmail.com | Security reports (please do not file these publicly) |
+| support@kubeopsai.net | Security reports (please do not file these publicly) |
 
 Start with [[Troubleshooting]] — it covers the issues that come up most often.
 
@@ -77,5 +77,5 @@ because a module had no coverage.
 ## Commercial Product
 
 If you need this investigation to run automatically on alerts rather than on demand,
-[Promtops Agent](https://kubeopsai.net) is the commercial product and comes with paid
+[KubeOpsAI Agent](https://kubeopsai.net) is the commercial product and comes with paid
 support. It is a separate offering; nothing in this wiki depends on it.
